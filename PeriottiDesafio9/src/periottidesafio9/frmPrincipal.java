@@ -20,10 +20,7 @@ public class frmPrincipal extends javax.swing.JFrame {
         configurarEnterGlobal();
     }
 
-    // ===================== LÓGICA =====================
     private void inicializarEventos() {
-
-        // ---- Listener para botones numéricos ----
         java.awt.event.ActionListener numerosListener = new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
@@ -48,16 +45,13 @@ public class frmPrincipal extends javax.swing.JFrame {
         btnOcho.addActionListener(numerosListener);
         btnNueve.addActionListener(numerosListener);
 
-        // ---- Operaciones ----
         btnSumar.addActionListener(e -> prepararOperacion("+"));
         btnRestar.addActionListener(e -> prepararOperacion("-"));
         btnPor.addActionListener(e -> prepararOperacion("*"));
         btnDividir.addActionListener(e -> prepararOperacion("/"));
     }
 
-    // ===================== ENTER GLOBAL =====================
     private void configurarEnterGlobal() {
-        // Usa el sistema de InputMap y ActionMap de Swing para capturar Enter
         getRootPane().setDefaultButton(null);
         getRootPane().getInputMap(javax.swing.JComponent.WHEN_IN_FOCUSED_WINDOW)
             .put(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ENTER, 0), "enterPresionado");
@@ -99,7 +93,7 @@ public class frmPrincipal extends javax.swing.JFrame {
                 }
                 break;
             default:
-                return; // si no hay operación cargada, no hace nada
+                return;
         }
 
         txtResultado.setText(String.valueOf(resultado));
